@@ -1,0 +1,10 @@
+{% extends 'students/base.html' %}
+{% block title %}Delete Student · SMS{% endblock %}
+{% block content %}
+  <h3 class="mb-3">Confirm Delete</h3>
+  <p>Are you sure you want to delete <strong>{{ object.name }}</strong>?</p>
+  <form method="post">{% csrf_token %}
+    <button class="btn btn-danger" type="submit">Yes, delete</button>
+    <a class="btn btn-outline-secondary" href="{% url 'student-detail' object.pk %}">Cancel</a>
+  </form>
+{% endblock %}

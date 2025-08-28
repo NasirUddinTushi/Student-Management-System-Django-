@@ -1,0 +1,32 @@
+{% extends 'students/base.html' %}
+{% load form_extras %}
+{% block title %}Students · SMS{% endblock %}
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="m-0">Students</h3>
+    <a class="btn btn-primary" href="{% url 'student-create' %}">+ New Student</a>
+  </div>
+  <div class="card">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light"><tr><th>Name</th><th>Email</th><th>Phone</th><th>Course</th><th>Actions</th></tr></thead>
+        <tbody>
+        {% for s in students %}
+          <tr>
+            <td><a href="{% url 'student-detail' s.pk %}">{{ s.name }}</a></td>
+            <td>{{ s.email }}</td>
+            <td>{{ s.phone }}</td>
+            <td>{{ s.course }}</td>
+            <td class="text-nowrap">
+              <a class="btn btn-sm btn-outline-secondary" href="{% url 'student-edit' s.pk %}">Edit</a>
+              <a class="btn btn-sm btn-outline-danger" href="{% url 'student-delete' s.pk %}">Delete</a>
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="5" class="text-center py-4 text-muted">No students yet.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}
